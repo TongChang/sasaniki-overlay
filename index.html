@@ -66,10 +66,9 @@ body.preview{background:repeating-conic-gradient(#2a2f36 0 25%,#1d2127 0 50%) 0 
 
 /* ---------- キャラ＆吹き出し ---------- */
 .chara{position:absolute;left:30px;top:calc(var(--game-top) + var(--game-h) + 40px);width:320px;height:340px}
-.chara img,.wait-chara img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;animation:float 4.5s ease-in-out infinite;
-  will-change:transform;transform:translateZ(0)}
-.chara::after,.wait-chara::after{content:"";position:absolute;left:20%;right:20%;bottom:-18px;height:22px;border-radius:50%;
-  background:radial-gradient(rgba(0,0,0,.35),transparent 70%);animation:shadow 4.5s ease-in-out infinite;will-change:transform,opacity}
+.chara img,.wait-chara img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;}
+.chara .sh,.wait-chara .sh{content:"";position:absolute;left:20%;right:20%;bottom:-18px;height:22px;border-radius:50%;
+  background:radial-gradient(rgba(0,0,0,.35),transparent 70%)}
 @keyframes float{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-20px) rotate(3deg)}}
 @keyframes shadow{0%,100%{transform:scaleX(1);opacity:.8}50%{transform:scaleX(.8);opacity:.45}}
 .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;border:3px dashed var(--lamp);border-radius:24px;font-size:24px}
@@ -81,7 +80,7 @@ body.preview{background:repeating-conic-gradient(#2a2f36 0 25%,#1d2127 0 50%) 0 
 /* ---------- ふわふわの光（共通） ---------- */
 .motes{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .motes i{position:absolute;bottom:-40px;border-radius:50%;background:radial-gradient(var(--lamp),transparent 70%);
-  animation:rise linear infinite;opacity:0;will-change:transform,opacity}
+  opacity:0}
 @keyframes rise{0%{transform:translate(0,0);opacity:0}15%{opacity:.8}85%{opacity:.6}100%{transform:translate(var(--dx),-1300px);opacity:0}}
 
 /* ---------- 待機系 ---------- */
@@ -92,8 +91,8 @@ body.preview{background:repeating-conic-gradient(#2a2f36 0 25%,#1d2127 0 50%) 0 
 .bigmoon{position:absolute;right:80px;top:400px;width:130px;height:130px;border-radius:50%;background:var(--lamp);
   box-shadow:inset -38px -16px 0 0 #f0a95a,0 0 60px rgba(255,207,138,.7),0 0 140px rgba(255,207,138,.35)}
 .stars{position:absolute;inset:0}
-.stars b{position:absolute;width:6px;height:6px;border-radius:50%;background:#fff3d6;box-shadow:0 0 8px #fff3d6;animation:twinkle ease-in-out infinite;will-change:opacity}
-@keyframes twinkle{50%{opacity:.15}}
+.stars b{position:absolute;width:6px;height:6px;border-radius:50%;background:#fff3d6;box-shadow:0 0 8px #fff3d6}
+@keyframes twinkle{50%{opacity:.15;transform:scale(.6)}}
 .hill{position:absolute;left:-10%;right:-10%;bottom:-120px;height:420px;border-radius:50% 50% 0 0;background:#2a1f22}
 .hill.back{bottom:-60px;height:460px;left:-30%;right:30%;background:#33262a}
 .window{position:absolute;right:200px;bottom:230px;width:70px;height:60px;border-radius:8px;background:var(--lamp);
@@ -115,7 +114,7 @@ body.preview{background:repeating-conic-gradient(#2a2f36 0 25%,#1d2127 0 50%) 0 
 
 <!-- MAIN -->
 <section class="scene" id="main">
-  <div class="motes" data-motes="6"></div>
+  <div class="motes" data-motes="8"></div>
   <div class="title-wrap">
     <div class="title"><span data-k="title"></span></div>
   </div>
@@ -128,7 +127,7 @@ body.preview{background:repeating-conic-gradient(#2a2f36 0 25%,#1d2127 0 50%) 0 
 <section class="scene" id="starting">
   <div class="sky"></div><div class="stars" data-stars></div><div class="bigmoon"></div>
   <div class="hill back"></div><div class="hill"></div><div class="window"></div>
-  <div class="motes" data-motes="10"></div>
+  <div class="motes" data-motes="14"></div>
   <div class="wait-title"><div class="title"><span data-k="title"></span></div></div>
   <div class="center">
     <div class="big">もうすぐ<br>はじまるよ</div>
@@ -141,7 +140,7 @@ body.preview{background:repeating-conic-gradient(#2a2f36 0 25%,#1d2127 0 50%) 0 
 <section class="scene" id="brb">
   <div class="sky"></div><div class="stars" data-stars></div><div class="bigmoon"></div>
   <div class="hill back"></div><div class="hill"></div><div class="window"></div>
-  <div class="motes" data-motes="10"></div>
+  <div class="motes" data-motes="14"></div>
   <div class="wait-title"><div class="title"><span data-k="title"></span></div></div>
   <div class="center">
     <div class="big">ちょっと<br>ひと休み</div>
@@ -154,7 +153,7 @@ body.preview{background:repeating-conic-gradient(#2a2f36 0 25%,#1d2127 0 50%) 0 
 <section class="scene" id="ending">
   <div class="sky"></div><div class="stars" data-stars></div><div class="bigmoon"></div>
   <div class="hill back"></div><div class="hill"></div><div class="window"></div>
-  <div class="motes" data-motes="10"></div>
+  <div class="motes" data-motes="14"></div>
   <div class="wait-title"><div class="title"><span data-k="title"></span></div></div>
   <div class="center">
     <div class="big">おやすみ<br>なさい</div>
@@ -180,9 +179,11 @@ document.querySelectorAll('[data-k]').forEach(el => el.textContent = cfg[el.data
 if (!cfg.game) document.querySelectorAll('.game-only').forEach(el => el.remove());
 (document.getElementById(cfg.scene) || document.getElementById('main')).classList.add('on');
 
+const ghosts = [], motes = [], stars = [];
 document.querySelectorAll('[data-chara]').forEach(box => {
   const img = new Image();
-  img.onload = () => box.appendChild(img);
+  img.onload = () => { const sh = document.createElement('div'); sh.className = 'sh';
+    box.append(sh, img); ghosts.push({img, sh}); };
   img.onerror = () => { box.innerHTML = '<div class="ph">キャラ画像</div>'; };
   img.src = cfg.chara;
 });
@@ -192,21 +193,40 @@ const rnd = (a,b) => a + Math.random()*(b-a);
 document.querySelectorAll('[data-motes]').forEach(box => {
   for (let i = 0; i < +box.dataset.motes; i++) {
     const m = document.createElement('i'), s = rnd(10, 26);
-    Object.assign(m.style, {left: rnd(0,100)+'%', width: s+'px', height: s+'px',
-      animationDuration: rnd(14, 26)+'s', animationDelay: -rnd(0, 26)+'s'});
-    m.style.setProperty('--dx', rnd(-120,120)+'px');
+    Object.assign(m.style, {left: rnd(0,100)+'%', width: s+'px', height: s+'px'});
     box.appendChild(m);
+    motes.push({el: m, dur: rnd(14, 26)*1000, off: rnd(0, 26000), dx: rnd(-120,120)});
   }
 });
 // 星
 document.querySelectorAll('[data-stars]').forEach(box => {
   for (let i = 0; i < 40; i++) {
     const b = document.createElement('b'), s = rnd(3, 7);
-    Object.assign(b.style, {left: rnd(2,98)+'%', top: rnd(2,55)+'%', width: s+'px', height: s+'px',
-      animationDuration: rnd(2.5, 6)+'s', animationDelay: -rnd(0, 6)+'s'});
+    Object.assign(b.style, {left: rnd(2,98)+'%', top: rnd(2,55)+'%', width: s+'px', height: s+'px'});
     box.appendChild(b);
+    stars.push({el: b, dur: rnd(2500, 6000), off: rnd(0, 6000)});
   }
 });
+
+// ===== アニメーション（requestAnimationFrameで毎フレーム更新）=====
+const TAU = Math.PI*2;
+function frame(t){
+  const g = (1 - Math.cos(TAU * (t % 4500) / 4500)) / 2;   // 0→1→0 のなめらかな往復
+  for (const o of ghosts) {
+    o.img.style.transform = `translateY(${-20*g}px) rotate(${-3 + 6*g}deg)`;
+    o.sh.style.transform = `scaleX(${1 - .2*g})`; o.sh.style.opacity = .8 - .35*g;
+  }
+  for (const m of motes) {
+    const p = ((t + m.off) % m.dur) / m.dur;
+    m.el.style.transform = `translate(${m.dx*p}px, ${-1300*p}px)`;
+    m.el.style.opacity = p < .15 ? p/.15*.8 : p > .85 ? (1-p)/.15*.6 : .8 - (p-.15)/.7*.2;
+  }
+  for (const s of stars) {
+    s.el.style.opacity = .575 + .425*Math.cos(TAU * ((t + s.off) % s.dur) / s.dur);
+  }
+  requestAnimationFrame(frame);
+}
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) requestAnimationFrame(frame);
 
 const pad = n => String(n).padStart(2,'0');
 if (cfg.scene === 'starting') {
