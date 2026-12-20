@@ -20,6 +20,7 @@
     game    = 今日のゲーム名（空なら非表示）
     chara   = キャラ画像を差し替えたい時のパス or URL（デフォルトはおばけ埋め込み済み）
     minutes = starting のカウントダウン分数（デフォルト 5）
+    bg      = 0 でメイン画面の夜空背景を消す（透過に戻す）
     preview = 1 でチェック柄背景（見た目確認用）
 
   TikTokのUI（上のアカウント表示・右のボタン・左下のコメント欄）にかぶらないよう、下の約1/3は空けてある
@@ -75,7 +76,7 @@ body.preview{background:repeating-conic-gradient(#2a2f36 0 25%,#1d2127 0 50%) 0 
 
 .bubble{position:absolute;left:360px;right:40px;top:calc(var(--game-top) + var(--game-h) + 70px);height:220px;border-radius:32px;
   background:var(--cream);color:var(--ink);font-size:34px;font-weight:700;line-height:1.5;box-shadow:0 6px 0 rgba(74,52,38,.3)}
-.bubble::before{content:"";position:absolute;left:-26px;top:38px;border:16px solid transparent;border-right:20px solid var(--cream);border-left:0}
+.bubble::before{content:"";position:absolute;left:-20px;top:40px;width:46px;height:46px;border-radius:7px;background:var(--cream);transform:rotate(45deg)}
 
 /* ---------- ふわふわの光（共通） ---------- */
 .motes{position:absolute;inset:0;pointer-events:none;overflow:hidden}
@@ -108,12 +109,20 @@ body.preview{background:repeating-conic-gradient(#2a2f36 0 25%,#1d2127 0 50%) 0 
 .count{font-size:90px;font-weight:900;padding:6px 60px;border-radius:999px;background:var(--cream);color:var(--ink);
   font-variant-numeric:tabular-nums;box-shadow:0 6px 0 rgba(74,52,38,.35),0 0 40px var(--lamp-soft)}
 .wait-chara{position:relative;width:420px;height:440px;margin-top:20px}
+.bgwrap{position:absolute;inset:0;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1080' height='1920'%3E%3Cpath fill-rule='evenodd' d='M0 0H1080V1920H0Z M68 430H1012A28 28 0 0 1 1040 458V965A28 28 0 0 1 1012 993H68A28 28 0 0 1 40 965V458A28 28 0 0 1 68 430Z'/%3E%3C/svg%3E") 0 0/1080px 1920px no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1080' height='1920'%3E%3Cpath fill-rule='evenodd' d='M0 0H1080V1920H0Z M68 430H1012A28 28 0 0 1 1040 458V965A28 28 0 0 1 1012 993H68A28 28 0 0 1 40 965V458A28 28 0 0 1 68 430Z'/%3E%3C/svg%3E") 0 0/1080px 1920px no-repeat}
+body.nobg .bgwrap{display:none}
+#main .bigmoon{display:none}
+#main .stars{bottom:auto;height:430px}
 </style>
 </head>
 <body>
 
 <!-- MAIN -->
 <section class="scene" id="main">
+  <div class="bgwrap">
+    <div class="sky"></div><div class="stars" data-stars></div><div class="bigmoon"></div>
+    <div class="hill back"></div><div class="hill"></div><div class="window"></div>
+  </div>
   <div class="motes" data-motes="8"></div>
   <div class="title-wrap">
     <div class="title"><span data-k="title"></span></div>
@@ -174,6 +183,7 @@ const cfg = {
   minutes: parseFloat(q.get('minutes') || '5'),
 };
 if (q.get('preview') === '1') document.body.classList.add('preview');
+if (q.get('bg') === '0') document.body.classList.add('nobg');
 
 document.querySelectorAll('[data-k]').forEach(el => el.textContent = cfg[el.dataset.k]);
 if (!cfg.game) document.querySelectorAll('.game-only').forEach(el => el.remove());
