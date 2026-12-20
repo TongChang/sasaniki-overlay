@@ -1,0 +1,49 @@
+/* おばけ。動きは engine/ghost.ts、描画は view/ghost-view.ts */
+#main-ghost {
+  position: absolute;
+  left: var(--ghost-x);
+  top: var(--ghost-y);
+  width: var(--ghost-w);
+  height: var(--ghost-h);
+}
+
+.ghost-figure {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  transform-origin: 50% 88%;
+}
+
+.ghost-pupil {
+  fill: var(--eye);
+}
+
+.ghost-lid {
+  fill: none;
+  stroke: var(--eye);
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+
+.ghost-shadow {
+  position: absolute;
+  left: 20%;
+  right: 20%;
+  bottom: -18px;
+  height: 22px;
+  border-radius: 50%;
+  background: radial-gradient(rgba(0, 0, 0, 0.35), transparent 70%);
+}
+
+.ghost-zzz {
+  position: absolute;
+  right: 6%;
+  top: 4%;
+  color: var(--cream);
+  font-size: 48px;
+  font-weight: 900;
+  text-shadow: 0 0 14px var(--lamp);
+  opacity: 0;
+}

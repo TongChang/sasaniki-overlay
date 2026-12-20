@@ -1,0 +1,17 @@
+/* 色とフォント。雰囲気を変えたいときはここだけ触る */
+:root {
+  --lamp: #ffcf8a; /* ランプの灯り */
+  --lamp-soft: rgba(255, 207, 138, 0.35);
+  --cream: #fff6e6;
+  --ink: #4a3426; /* こげ茶の文字 */
+  --night-top: #1b1a2e; /* 夜空（上） */
+  --night-bottom: #3a2a2a; /* 夜空（下・暖色寄り） */
+  --hill-back: #33262a;
+  --hill-front: #2a1f22;
+  --moon-shade: #f0a95a;
+  --star: #fff3d6;
+  --eye: #1e1c1e;
+
+  --font:
+    'Zen Maru Gothic', 'M PLUS Rounded 1c', 'Hiragino Maru Gothic ProN', 'Yu Gothic', sans-serif;
+}

@@ -1,0 +1,26 @@
+/**
+ * URL パラメータの読み取り。
+ * 外から来る値なので実行時にチェックして、おかしな値はデフォルトに戻す（配信中に画面が壊れないように）。
+ */
+import * as z from 'zod/mini';
+
+const Params = z.object({
+  /** どのシーンを出すか */
+  scene: z.catch(z.enum(['main', 'starting', 'brb', 'ending']), 'main'),
+  /** 縦横を固定する。なければソースの縦横比で自動 */
+  layout: z.catch(z.optional(z.enum(['port', 'land'])), undefined),
+  /** 開始前のカウントダウン（分） */
+  minutes: z.catch(z.coerce.number().check(z.minimum(0), z.maximum(120)), 5),
+  /** タイトルを差し替える */
+  title: z.catch(z.optional(z.string().check(z.maxLength(40))), undefined),
+  /** 0 でメイン画面の夜空背景を消す */
+  bg: z.catch(z.enum(['0', '1']), '1'),
+  /** 1 でチェック柄背景（見た目確認用） */
+  preview: z.catch(z.enum(['0', '1']), '0'),
+});
+
+export type Params = z.infer<typeof Params>;
+
+export function readParams(search: string): Params {
+  return Params.parse(Object.fromEntries(new URLSearchParams(search)));
+}

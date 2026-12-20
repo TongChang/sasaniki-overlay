@@ -1,0 +1,63 @@
+/* メイン画面：ゲーム枠とふきだし。位置は data/layout.ts */
+[data-scene='main'] .scene-main {
+  display: block;
+}
+
+.game-frame {
+  position: absolute;
+  left: var(--game-x);
+  top: var(--game-y);
+  width: var(--game-w);
+  height: var(--game-h);
+  border-radius: 28px;
+  box-shadow:
+    0 0 0 6px var(--cream),
+    0 0 0 12px rgba(255, 207, 138, 0.35),
+    0 0 60px rgba(255, 190, 120, 0.35);
+}
+
+.game-label {
+  position: absolute;
+  left: 28px;
+  top: -26px;
+  padding: 4px 22px;
+  border-radius: 999px;
+  background: var(--lamp);
+  color: var(--ink);
+  font-size: 22px;
+  font-weight: 900;
+  box-shadow: 0 3px 0 rgba(74, 52, 38, 0.3);
+}
+
+/* ふきだし（文字は LIVE Studio 側で入れる） */
+.bubble {
+  position: absolute;
+  left: var(--bubble-x);
+  top: var(--bubble-y);
+  width: var(--bubble-w);
+  height: var(--bubble-h);
+  border-radius: 32px;
+  background: var(--cream);
+  box-shadow: 0 6px 0 rgba(74, 52, 38, 0.3);
+}
+
+/* しっぽ：本体と同じ色の四角を45度回して、半分を本体に埋める */
+.bubble::before {
+  content: '';
+  position: absolute;
+  width: 46px;
+  height: 46px;
+  border-radius: 7px;
+  background: var(--cream);
+  transform: rotate(45deg);
+}
+
+[data-tail='left'] .bubble::before {
+  left: -20px;
+  top: 40px;
+}
+
+[data-tail='bottom'] .bubble::before {
+  left: calc(50% - 23px);
+  bottom: -20px;
+}

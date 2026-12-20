@@ -1,0 +1,58 @@
+/* 画面の土台とタイトル */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+}
+
+/* body が配信画面そのもの。大きさは view/stage.ts が layout.ts から入れる */
+body {
+  position: relative;
+  width: var(--stage-w);
+  height: var(--stage-h);
+  margin: 0;
+  overflow: hidden;
+  transform-origin: 0 0;
+  background: transparent;
+  color: var(--cream);
+  font-family: var(--font);
+}
+
+/* 見た目確認用のチェック柄 */
+body.is-preview {
+  background: repeating-conic-gradient(#2a2f36 0 25%, #1d2127 0 50%) 0 0 / 40px 40px;
+}
+
+.scene {
+  display: none;
+}
+
+/* タイトル：こげ茶の文字を、ぼかした明るい色で縁取る */
+.title {
+  position: absolute;
+  top: var(--title-top);
+  left: 40px;
+  right: 40px;
+  margin: 0;
+  padding: 14px 20px;
+  text-align: center;
+  white-space: nowrap;
+  color: var(--ink);
+  font-size: var(--title-size);
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  text-shadow:
+    0 0 2px var(--cream),
+    0 0 4px var(--cream),
+    0 0 6px var(--cream),
+    0 0 8px var(--cream),
+    0 0 12px #ffe7c2,
+    0 0 16px #ffe7c2,
+    0 0 22px var(--lamp),
+    0 0 34px rgba(255, 207, 138, 0.8);
+}

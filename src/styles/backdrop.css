@@ -1,0 +1,150 @@
+/* 背景：夜空・星・月・丘・明かりのついた家・光の粒 */
+.backdrop {
+  position: absolute;
+  inset: 0;
+}
+
+/* メイン画面ではゲーム枠の形にくり抜く（形は view/stage.ts が作る） */
+[data-scene='main'] .backdrop {
+  -webkit-mask: var(--cutout) 0 0 / var(--stage-w) var(--stage-h) no-repeat;
+  mask: var(--cutout) 0 0 / var(--stage-w) var(--stage-h) no-repeat;
+}
+
+[data-scene='main'].no-bg .backdrop {
+  display: none;
+}
+
+.sky {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 78% 14%, rgba(255, 214, 150, 0.28), transparent 22%),
+    radial-gradient(ellipse at 50% 105%, rgba(255, 170, 100, 0.38), transparent 55%),
+    linear-gradient(var(--night-top), var(--night-bottom));
+}
+
+/* 星 */
+.stars {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 55%;
+}
+
+/* メイン画面ではゲーム枠より上だけ */
+[data-scene='main'] .stars {
+  height: var(--game-y);
+}
+
+.stars i {
+  position: absolute;
+  border-radius: 50%;
+  background: var(--star);
+  box-shadow: 0 0 8px var(--star);
+}
+
+/* 月 */
+.moon {
+  position: absolute;
+  top: 400px;
+  right: 80px;
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  background: var(--lamp);
+  box-shadow:
+    inset -38px -16px 0 0 var(--moon-shade),
+    0 0 60px rgba(255, 207, 138, 0.7),
+    0 0 140px rgba(255, 207, 138, 0.35);
+}
+
+[data-orientation='land'] .moon {
+  top: 70px;
+  right: 140px;
+}
+
+/* メイン画面ではゲーム枠にかぶるので出さない */
+[data-scene='main'] .moon {
+  display: none;
+}
+
+/* 丘 */
+.hill {
+  position: absolute;
+  left: -10%;
+  right: -10%;
+  bottom: -120px;
+  height: 420px;
+  border-radius: 50% 50% 0 0;
+  background: var(--hill-front);
+}
+
+.hill-back {
+  left: -30%;
+  right: 30%;
+  bottom: -60px;
+  height: 460px;
+  background: var(--hill-back);
+}
+
+/* 丘の上の小さな家（窓に明かり） */
+.house {
+  position: absolute;
+  right: 200px;
+  bottom: 230px;
+  width: 70px;
+  height: 60px;
+  border-radius: 8px;
+  background: var(--lamp);
+  box-shadow:
+    0 0 30px var(--lamp),
+    0 0 80px rgba(255, 207, 138, 0.5);
+}
+
+.house::before {
+  content: '';
+  position: absolute;
+  left: -30px;
+  right: -30px;
+  top: -62px;
+  height: 70px;
+  background: var(--hill-front);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+.house::after {
+  content: '';
+  position: absolute;
+  left: -20px;
+  right: -20px;
+  top: 0;
+  bottom: -30px;
+  z-index: -1;
+  background: var(--hill-front);
+}
+
+[data-orientation='land'] .house {
+  right: 420px;
+}
+
+/* 横画面のメインでは、おばけの位置とかぶるので出さない */
+[data-orientation='land'][data-scene='main'] .house {
+  display: none;
+}
+
+/* ふわふわ上っていく光の粒 */
+.motes {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.motes i {
+  position: absolute;
+  bottom: -40px;
+  border-radius: 50%;
+  background: radial-gradient(var(--lamp), transparent 70%);
+  opacity: 0;
+}
