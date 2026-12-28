@@ -1,8 +1,8 @@
 /**
- * DJ画面の飾り：電球、ミラーボール、光の粒、家並みのレベルメーター、卓、音符、看板。
+ * DJ画面の卓・音符・看板・メッセージと、たまに出るちびヤモリ。背景は dj-circuit.ts。
  * 音には反応しない。URL の bpm に合わせて動く。
  */
-import { ballArt, boothArt, crawlerArt, signIcon } from './dj-art';
+import { boothArt, crawlerArt, signIcon } from './dj-art';
 
 const TAU = Math.PI * 2;
 const $ = (id: string) => document.getElementById(id)!;
@@ -14,38 +14,10 @@ const add = (parent: HTMLElement, tag: string, className = '') => {
   return el;
 };
 
-/** 家並み：左端・幅・窓の段数（窓の明かりがメーターになる） */
-const HOUSES = [
-  { x: 24, w: 96, floors: 3 },
-  { x: 134, w: 112, floors: 4 },
-  { x: 262, w: 92, floors: 3 },
-  { x: 370, w: 118, floors: 4 },
-  { x: 504, w: 94, floors: 3 },
-  { x: 614, w: 112, floors: 4 },
-  { x: 742, w: 92, floors: 5 },
-  { x: 850, w: 100, floors: 3 },
-  { x: 966, w: 94, floors: 4 },
-] as const;
-
-const SPOTS = [
-  ['#ffcf8a', 70],
-  ['#7fd6a4', 54],
-  ['#ff9d7d', 60],
-  ['#ffe9c4', 40],
-  ['#9db8e8', 56],
-  ['#ffcf8a', 46],
-  ['#7fd6a4', 66],
-  ['#ff9d7d', 42],
-  ['#ffe9c4', 58],
-  ['#9db8e8', 44],
-] as const;
-
-const BULBS = 13;
-
 /** ちびヤモリが横切るのにかかる時間 */
 const CRAWL_MS = 8000;
 
-/** 音符の横位置（おばけの顔にかぶらないように左右に散らす） */
+/** 音符の横位置（ヤモリの顔にかぶらないように左右に散らす） */
 const NOTE_X = [-150, 158, -178];
 
 /** 単語の途中で改行されないように、区切ってよい所だけに <wbr> を入れる */
@@ -64,7 +36,7 @@ function setPhrases(el: HTMLElement, text: string) {
 
 function fitText(el: HTMLElement) {
   el.style.height = 'auto';
-  for (let size = 60; size >= 24; size -= 2) {
+  for (let size = 64; size >= 24; size -= 2) {
     el.style.fontSize = `${size}px`;
     if (el.offsetHeight <= el.parentElement!.clientHeight) break;
   }
@@ -72,15 +44,10 @@ function fitText(el: HTMLElement) {
 }
 
 export class DjStage {
-  private readonly bulbs: HTMLElement[] = [];
-  private readonly spots: HTMLElement[] = [];
-  private readonly houses: HTMLElement[][] = [];
   private readonly notes: HTMLElement[] = [];
-  private readonly tiles: SVGElement[];
   private readonly platters: SVGElement[];
   private readonly pads: SVGElement[];
   private readonly fader: SVGElement;
-  private readonly sign = $('sign');
   private readonly crawler = $('crawler');
   /** ちびヤモリが次に出る時刻と向き */
   private crawlAt = 8000;
@@ -91,50 +58,6 @@ export class DjStage {
     message: string,
     private readonly beat: number,
   ) {
-    // 電球：たるんだコードに沿って並べる
-    const festoon = $('festoon');
-    festoon.innerHTML =
-      '<svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 0Q25 100 50 40Q75 100 100 0" vector-effect="non-scaling-stroke"/></svg>';
-    for (let i = 0; i < BULBS; i++) {
-      const p = (i + 0.5) / BULBS;
-      const half = p < 0.5;
-      const t = half ? p * 2 : p * 2 - 1;
-      const [a, b] = half ? [0, 40] : [40, 0];
-      const y = (1 - t) ** 2 * a + 2 * (1 - t) * t * 100 + t ** 2 * b;
-      const bulb = add(festoon, 'i');
-      bulb.style.left = `${p * 100}%`;
-      bulb.style.top = `${y}%`;
-      this.bulbs.push(bulb);
-    }
-
-    // ミラーボールと、そこから散る光
-    $('ball').innerHTML = ballArt();
-    this.tiles = [...$('ball').querySelectorAll<SVGElement>('.tile')];
-    for (const [color, size] of SPOTS) {
-      const spot = add($('light-spots'), 'i');
-      Object.assign(spot.style, {
-        width: `${size}px`,
-        height: `${size * 0.7}px`,
-        background: color,
-      });
-      this.spots.push(spot);
-    }
-
-    // 家並み：真ん中ほど高い丘に合わせて、土台を上げ下げする
-    for (const { x, w, floors } of HOUSES) {
-      const house = add($('town'), 'div', 'town-house');
-      const d = (x + w / 2 - 540) / 648;
-      Object.assign(house.style, {
-        left: `${x}px`,
-        width: `${w}px`,
-        height: `${floors * 34 + 44}px`,
-        bottom: `${55 + 210 * Math.sqrt(1 - d * d)}px`,
-      });
-      const windows: HTMLElement[] = [];
-      for (let f = 0; f < floors; f++) windows.unshift(add(house, 'i'));
-      this.houses.push(windows);
-    }
-
     $('booth').innerHTML = boothArt;
     this.platters = [...$('booth').querySelectorAll<SVGElement>('.platter')];
     this.pads = [...$('booth').querySelectorAll<SVGElement>('.pad')];
@@ -148,8 +71,8 @@ export class DjStage {
 
     this.crawler.innerHTML = crawlerArt;
 
-    this.sign.innerHTML = signIcon;
-    add(this.sign, 'span').textContent = signText;
+    $('sign').innerHTML = signIcon;
+    add($('sign'), 'span').textContent = signText;
 
     // 枠に収まるまで文字を小さくする（フォントが読み込まれたらもう一度）
     const text = $('dj-message');
@@ -191,6 +114,11 @@ export class DjStage {
     const x = (this.crawlDir > 0 ? progress : 1 - progress) * width - 235;
     this.crawler.style.transform = `translateX(${x}px) scaleX(${this.crawlDir})`;
 
+    // 走っている間だけ、光の線を引く
+    this.crawler.querySelector<SVGElement>('.trail')!.style.visibility = moving
+      ? 'visible'
+      : 'hidden';
+
     const step = moving ? Math.sin(now / 38) : 0;
     this.crawler
       .querySelectorAll('.leg')
@@ -202,35 +130,6 @@ export class DjStage {
   render(now: number) {
     this.crawl(now);
     const beats = now / this.beat;
-    const phase = beats % 1;
-    const kick = Math.exp(-4 * phase);
-
-    this.bulbs.forEach((el, i) => {
-      el.style.filter = `brightness(${0.88 + 0.14 * Math.sin(beats * (TAU / 8) + i * 1.7)})`;
-    });
-
-    this.tiles.forEach((el, i) => {
-      el.style.opacity = String(0.62 + 0.38 * Math.sin(now / 900 + i * 2.4));
-    });
-
-    // 光は画面の下半分と上のすき間を、ゆっくり横切る
-    this.spots.forEach((el, i) => {
-      const p = (now / 26000 + i * 0.381966) % 1;
-      const x = 108 - 116 * p;
-      const top = i % 3 === 0 ? 2 + ((i * 7) % 18) : 53 + ((i * 11) % 40);
-      el.style.left = `${x}%`;
-      el.style.top = `${top + 2.5 * Math.sin(p * TAU)}%`;
-      el.style.opacity = String(0.3 * Math.sin(Math.PI * p));
-    });
-
-    this.houses.forEach((windows, i) => {
-      const wave = 0.5 + 0.5 * Math.sin(beats * (TAU / 4) + i * 1.9);
-      const level = (0.3 + 0.4 * wave + 0.35 * kick * (i % 2 ? 0.6 : 1)) * windows.length;
-      windows.forEach((w, f) => {
-        w.style.opacity = String(0.12 + 0.88 * Math.min(1, Math.max(0, level - f)));
-      });
-    });
-
     // 33回転のレコードと同じ速さ（1.8秒で1周）
     for (const el of this.platters)
       el.setAttribute('transform', `rotate(${((now / 1800) * 360) % 360})`);
@@ -245,7 +144,5 @@ export class DjStage {
       el.style.transform = `translate(${dx}px, ${-150 * p}px) rotate(${12 * Math.sin(p * TAU)}deg)`;
       el.style.opacity = String(Math.sin(Math.PI * p));
     });
-
-    this.sign.style.transform = `rotate(${1.1 * Math.sin(beats * (TAU / 8))}deg)`;
   }
 }

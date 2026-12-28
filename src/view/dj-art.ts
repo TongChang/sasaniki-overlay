@@ -1,63 +1,38 @@
 /** DJ画面の絵（SVG）。動かす部分には class を付けて、dj-stage.ts から触る */
 
 const platter = (cx: number) => `
-  <ellipse cx="${cx}" cy="60" rx="70" ry="31" fill="#17151b"/>
-  <ellipse cx="${cx}" cy="56" rx="70" ry="31" fill="#4b4552"/>
-  <ellipse cx="${cx}" cy="56" rx="60" ry="26" fill="#25212a"/>
+  <ellipse cx="${cx}" cy="60" rx="70" ry="31" fill="#04090a"/>
+  <ellipse cx="${cx}" cy="56" rx="70" ry="31" fill="#1fffe0"/>
+  <ellipse cx="${cx}" cy="56" rx="60" ry="26" fill="#061012"/>
   <g transform="translate(${cx} 56) scale(1 .43)"><g class="platter">
-    <path fill="none" stroke="#5d5666" stroke-width="3" d="M-46 0A46 46 0 0 1 0 -46M46 0A46 46 0 0 1 0 46"/>
-    <circle r="25" fill="#ffcf8a"/><path stroke="#ff8f6b" stroke-width="9" stroke-linecap="round" d="M0 -30V-54"/>
-    <circle r="5" fill="#4a3426"/></g></g>`;
+    <path fill="none" stroke="#1b7f7a" stroke-width="3" d="M-46 0A46 46 0 0 1 0 -46M46 0A46 46 0 0 1 0 46"/>
+    <circle r="25" fill="#1fffe0"/><path stroke="#1fffe0" stroke-width="9" stroke-linecap="round" d="M0 -30V-54"/>
+    <circle r="5" fill="#04181a"/></g></g>`;
 
 const pads = (x: number) =>
   [0, 1, 2, 3]
     .map(
       (i) =>
-        `<rect class="pad" x="${x + i * 27}" y="98" width="22" height="11" rx="3" fill="#ff8f6b"/>`,
+        `<rect class="pad" x="${x + i * 27}" y="98" width="22" height="11" rx="3" fill="#1fffe0"/>`,
     )
     .join('');
 
-/** 木の台とDJコントローラー */
+/** 台とDJコントローラー */
 export const boothArt = `<svg viewBox="0 0 410 176">
-  <path fill="#7a5238" d="M14 112H396L408 134H2Z"/>
-  <path fill="#5e3d2a" d="M2 134H408V176H2Z"/>
-  <path fill="none" stroke="#4a2f20" stroke-width="3" d="M2 156H408M120 134V156M290 134V156M205 156V176"/>
-  <path fill="#1c1920" d="M22 104H388V122Q388 128 382 128H28Q22 128 22 122Z"/>
-  <path fill="#36313c" d="M44 18H366Q372 18 374 24L390 112Q390 118 384 118H26Q20 118 20 112L36 24Q38 18 44 18Z"/>
+  <path fill="#0b1f22" d="M14 112H396L408 134H2Z"/>
+  <path fill="#071416" d="M2 134H408V176H2Z"/>
+  <path fill="none" stroke="#1fffe0" stroke-width="3" d="M2 156H408M120 134V156M290 134V156M205 156V176"/>
+  <path fill="#04090a" d="M22 104H388V122Q388 128 382 128H28Q22 128 22 122Z"/>
+  <path fill="#0b1a1d" d="M44 18H366Q372 18 374 24L390 112Q390 118 384 118H26Q20 118 20 112L36 24Q38 18 44 18Z"/>
   ${platter(112)}${platter(298)}${pads(60)}${pads(246)}
-  <path stroke="#17151b" stroke-width="5" stroke-linecap="round" d="M194 66V98M216 66V98M182 108H228"/>
-  <g fill="#fff6e6"><rect x="187" y="74" width="14" height="8" rx="2"/><rect x="209" y="84" width="14" height="8" rx="2"/>
+  <path stroke="#04090a" stroke-width="5" stroke-linecap="round" d="M194 66V98M216 66V98M182 108H228"/>
+  <g fill="#e8fffc"><rect x="187" y="74" width="14" height="8" rx="2"/><rect x="209" y="84" width="14" height="8" rx="2"/>
     <rect class="fader" x="198" y="102" width="9" height="13" rx="2"/></g>
-  <g fill="#8d8596"><circle cx="194" cy="32" r="5"/><circle cx="216" cy="32" r="5"/><circle cx="194" cy="48" r="5"/><circle cx="216" cy="48" r="5"/></g>
+  <g fill="#1b9a92"><circle cx="194" cy="32" r="5"/><circle cx="216" cy="32" r="5"/><circle cx="194" cy="48" r="5"/><circle cx="216" cy="48" r="5"/></g>
 </svg>`;
 
-/** ミラーボール。タイルは球に沿って並べる */
-export function ballArt(): string {
-  const palette = ['#fff6e6', '#ffd9a0', '#c9d8ea', '#8fa3c4', '#6f7fa6', '#a9e3c4', '#f7b39b'];
-  const rows = 9;
-  let tiles = '';
-  for (let r = 0; r < rows; r++) {
-    const a0 = -Math.PI / 2 + (Math.PI * r) / rows;
-    const a1 = a0 + Math.PI / rows;
-    const cols = 10;
-    for (let c = 0; c < cols; c++) {
-      const b0 = -Math.PI / 2 + (Math.PI * c) / cols;
-      const b1 = b0 + Math.PI / cols;
-      const p = (a: number, b: number) =>
-        `${(100 + 92 * Math.cos(a) * Math.sin(b)).toFixed(1)} ${(100 + 92 * Math.sin(a)).toFixed(1)}`;
-      const color = palette[(r * 5 + c * 3 + ((r * c) % 4)) % palette.length];
-      tiles += `<path class="tile" fill="${color}" d="M${p(a0, b0)}L${p(a0, b1)}L${p(a1, b1)}L${p(a1, b0)}Z"/>`;
-    }
-  }
-  return `<svg viewBox="0 0 200 200"><defs><radialGradient id="ball-shade" cx=".34" cy=".3" r=".8">
-    <stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".4" stop-color="#fff" stop-opacity="0"/>
-    <stop offset="1" stop-color="#16152a" stop-opacity=".75"/></radialGradient></defs>
-    <circle cx="100" cy="100" r="93" fill="#3b3a5c"/><g stroke="#3b3a5c" stroke-width="2.5">${tiles}</g>
-    <circle cx="100" cy="100" r="93" fill="url(#ball-shade)"/><rect x="88" y="-4" width="24" height="14" rx="4" fill="#6d6675"/></svg>`;
-}
-
-export const signIcon = `<svg viewBox="0 0 48 44"><path fill="#4a3426" d="M12 2H36Q46 2 46 12V22Q46 32 36 32H24L13 42V32H12Q2 32 2 22V12Q2 2 12 2Z"/>
-  <g fill="#ffcf8a"><circle cx="14" cy="17" r="3.4"/><circle cx="24" cy="17" r="3.4"/><circle cx="34" cy="17" r="3.4"/></g></svg>`;
+export const signIcon = `<svg viewBox="0 0 48 44"><path fill="#04181a" d="M12 2H36Q46 2 46 12V22Q46 32 36 32H24L13 42V32H12Q2 32 2 22V12Q2 2 12 2Z"/>
+  <g fill="#1fffe0"><circle cx="14" cy="17" r="3.4"/><circle cx="24" cy="17" r="3.4"/><circle cx="34" cy="17" r="3.4"/></g></svg>`;
 
 // ---------- ヤモリ ----------
 const SKIN = '#7cc651';
@@ -147,6 +122,7 @@ const leg = (x: number, y: number, dir: number, lean: number) => `
 
 /** 枠の上を走る、上から見たちびヤモリ（右向き） */
 export const crawlerArt = `<svg viewBox="0 0 200 80">
+  <rect class="trail" x="-300" y="50" width="330" height="7" fill="#fff"/>
   <g class="crawler-tail" fill="none" stroke-linecap="round"><path stroke="${LINE}" stroke-width="19" d="M92 40C66 40 54 28 34 34S14 46 6 40"/>
     <path stroke="${SKIN}" stroke-width="12" d="M92 40C66 40 54 28 34 34S14 46 6 40"/>
     <path stroke="#ff8f4f" stroke-width="12" stroke-linecap="butt" stroke-dasharray="5 13" d="M84 40C66 40 54 28 34 34S14 46 6 40"/></g>

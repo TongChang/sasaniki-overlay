@@ -11,8 +11,7 @@
   mask: var(--cutout) 0 0 / var(--stage-w) var(--stage-h) no-repeat;
 }
 
-[data-scene='main'].no-bg .backdrop,
-[data-scene='dj'].no-bg .backdrop {
+[data-scene='main'].no-bg .backdrop {
   display: none;
 }
 
@@ -35,8 +34,7 @@
 }
 
 /* メイン画面ではゲーム枠より上だけ */
-[data-scene='main'] .stars,
-[data-scene='dj'] .stars {
+[data-scene='main'] .stars {
   height: var(--game-y);
 }
 
@@ -68,9 +66,7 @@
 }
 
 /* メイン画面ではゲーム枠にかぶるので出さない */
-[data-scene='main'] .moon,
-[data-scene='dj'] .moon,
-[data-scene='dj'] .house {
+[data-scene='main'] .moon {
   display: none;
 }
 

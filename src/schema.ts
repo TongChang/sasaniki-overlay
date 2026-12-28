@@ -108,7 +108,7 @@ export const DjLayoutSchema = LayoutSchema.extend({
   sign: BoxSchema.extend({ fontSize: z.number().positive() }),
   /** おばけの前に置くDJ卓 */
   booth: BoxSchema,
-  /** ミラーボール */
+  /** ターンテーブル */
   ball: BoxSchema,
 });
 export type DjLayout = z.infer<typeof DjLayoutSchema>;

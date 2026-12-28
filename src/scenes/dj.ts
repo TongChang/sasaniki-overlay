@@ -20,5 +20,5 @@ export default {
     [m.lookLeft, 1],
     [m.lookRight, 1.5],
   ],
-  motes: 6,
+  motes: 0,
 } satisfies Scene;

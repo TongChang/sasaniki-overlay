@@ -15,6 +15,7 @@ import { GhostBrain } from './engine/ghost';
 import { readPage, readParams } from './params';
 import { scenes } from './scenes';
 import { startCountdown } from './view/countdown';
+import { Circuit } from './view/dj-circuit';
 import { GeckoView } from './view/dj-character';
 import { DjStage } from './view/dj-stage';
 import { GhostView } from './view/ghost-view';
@@ -33,9 +34,11 @@ body.classList.toggle('is-preview', params.preview === '1');
 body.classList.toggle('no-bg', params.bg === '0');
 
 // 縦横の切り替え
+const circuit = isDj ? new Circuit($('#circuit')) : null;
 const layout = () => {
   const orientation = detectOrientation(params.layout);
   applyLayout((isDj ? djLayouts : layouts)[orientation], orientation);
+  circuit?.draw(djLayouts[orientation], orientation);
 };
 layout();
 addEventListener('resize', layout);
@@ -70,11 +73,13 @@ function frame(now: number) {
   ghostView.render(brain.frame(now), now);
   scenery.render(now);
   djStage?.render(now);
+  circuit?.render(now, now / beat);
   requestAnimationFrame(frame);
 }
 if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
   ghostView.render(brain.frame(0), 0);
   djStage?.render(0);
+  circuit?.render(0, 0);
 } else {
   requestAnimationFrame(frame);
 }
