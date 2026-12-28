@@ -2,6 +2,7 @@
  * DJ画面の卓・音符・看板・メッセージと、たまに出るちびヤモリ。背景は dj-circuit.ts。
  * 音には反応しない。URL の bpm に合わせて動く。
  */
+import { beatSpin, scratch } from '../engine/dj-beat';
 import { boothArt, crawlerArt, signIcon } from './dj-art';
 
 const TAU = Math.PI * 2;
@@ -130,9 +131,11 @@ export class DjStage {
   render(now: number) {
     this.crawl(now);
     const beats = now / this.beat;
-    // 33回転のレコードと同じ速さ（1.8秒で1周）
-    for (const el of this.platters)
-      el.setAttribute('transform', `rotate(${((now / 1800) * 360) % 360})`);
+    // 拍ごとにグッと回って、スクラッチ中は手と一緒に前後する
+    this.platters.forEach((el, i) => {
+      const angle = beatSpin(beats) + 75 * scratch(beats, i);
+      el.setAttribute('transform', `rotate(${angle.toFixed(1)})`);
+    });
     this.pads.forEach((el, i) => {
       el.style.opacity = Math.floor(beats * 2) % 8 === i ? '1' : '0.4';
     });

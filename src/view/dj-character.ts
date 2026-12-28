@@ -3,6 +3,7 @@
  * しぐさ（engine/ghost.ts の姿勢）に、拍に合わせた弾みと揺れを足して描く。
  */
 import type { GhostFrame } from '../engine/ghost';
+import { scratch } from '../engine/dj-beat';
 import { geckoArt, geckoHands } from './dj-art';
 
 /** 1拍で1回弾んで、2拍で左右に1往復揺れる。4小節ごとの最後の2拍は大きめ */
@@ -64,12 +65,10 @@ export class GeckoView {
     const out = lick > 6 && lick < 7.5 ? Math.abs(Math.sin(((lick - 6) / 1.5) * TAU)) : 0;
     this.tongue.setAttribute('transform', `translate(0 ${316 * (1 - out)}) scale(1 ${out})`);
 
-    // 8拍ごとに、左右の手が交代でスクラッチ
-    const turn = Math.floor(beats / 8) % 2;
-    const scratching = beats % 8 > 3 && beats % 8 < 5;
+    // 手は engine/dj-beat.ts のスクラッチに合わせて動く（円盤も同じ値で回る）
     this.hands.forEach((el, i) => {
-      const rub = scratching && i === turn ? 13 * Math.sin((beats % 1) * 2 * TAU) : 0;
-      const tap = !scratching || i !== turn ? 3 * land : 0;
+      const rub = 13 * scratch(beats, i);
+      const tap = rub === 0 ? 3 * land : 0;
       el.setAttribute('transform', `translate(${rub} ${tap}) rotate(${rub * 0.6})`);
     });
   }

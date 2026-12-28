@@ -74,13 +74,13 @@ function frame(now: number) {
   ghostView.render(brain.frame(now), now);
   scenery.render(now);
   djStage?.render(now);
-  circuit?.render(now, now / beat);
+  circuit?.render(now / beat);
   requestAnimationFrame(frame);
 }
 if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
   ghostView.render(brain.frame(0), 0);
   djStage?.render(0);
-  circuit?.render(0, 0);
+  circuit?.render(0);
 } else {
   requestAnimationFrame(frame);
 }

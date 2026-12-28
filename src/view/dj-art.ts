@@ -1,10 +1,10 @@
 /** DJ画面の絵（SVG）。動かす部分には class を付けて、dj-stage.ts から触る */
 
 const platter = (cx: number) => `
-  <ellipse cx="${cx}" cy="60" rx="70" ry="31" fill="#04090a"/>
-  <ellipse cx="${cx}" cy="56" rx="70" ry="31" fill="#1fffe0"/>
-  <ellipse cx="${cx}" cy="56" rx="60" ry="26" fill="#061012"/>
-  <g transform="translate(${cx} 56) scale(1 .43)"><g class="platter">
+  <ellipse cx="${cx}" cy="76" rx="70" ry="31" fill="#04090a"/>
+  <ellipse cx="${cx}" cy="72" rx="70" ry="31" fill="#1fffe0"/>
+  <ellipse cx="${cx}" cy="72" rx="60" ry="26" fill="#061012"/>
+  <g transform="translate(${cx} 72) scale(1 .43)"><g class="platter">
     <path fill="none" stroke="#1b7f7a" stroke-width="3" d="M-46 0A46 46 0 0 1 0 -46M46 0A46 46 0 0 1 0 46"/>
     <circle r="25" fill="#1fffe0"/><path stroke="#1fffe0" stroke-width="9" stroke-linecap="round" d="M0 -30V-54"/>
     <circle r="5" fill="#04181a"/></g></g>`;
@@ -13,11 +13,14 @@ const pads = (x: number) =>
   [0, 1, 2, 3]
     .map(
       (i) =>
-        `<rect class="pad" x="${x + i * 27}" y="98" width="22" height="11" rx="3" fill="#1fffe0"/>`,
+        `<rect class="pad" x="${x + i * 27}" y="25" width="22" height="10" rx="3" fill="#1fffe0"/>`,
     )
     .join('');
 
-/** 台とDJコントローラー */
+/**
+ * 台とDJコントローラー。ヤモリが奥に立って、こちらを向いて操作している。
+ * だから上（奥）が DJ の手元で、パッドとクロスフェーダー → 縦フェーダー → ツマミの順に手前へ並ぶ。
+ */
 export const boothArt = `<svg viewBox="0 0 410 176">
   <path fill="#0b1f22" d="M14 112H396L408 134H2Z"/>
   <path fill="#071416" d="M2 134H408V176H2Z"/>
@@ -25,10 +28,10 @@ export const boothArt = `<svg viewBox="0 0 410 176">
   <path fill="#04090a" d="M22 104H388V122Q388 128 382 128H28Q22 128 22 122Z"/>
   <path fill="#0b1a1d" d="M44 18H366Q372 18 374 24L390 112Q390 118 384 118H26Q20 118 20 112L36 24Q38 18 44 18Z"/>
   ${platter(112)}${platter(298)}${pads(60)}${pads(246)}
-  <path stroke="#04090a" stroke-width="5" stroke-linecap="round" d="M194 66V98M216 66V98M182 108H228"/>
-  <g fill="#e8fffc"><rect x="187" y="74" width="14" height="8" rx="2"/><rect x="209" y="84" width="14" height="8" rx="2"/>
-    <rect class="fader" x="198" y="102" width="9" height="13" rx="2"/></g>
-  <g fill="#1b9a92"><circle cx="194" cy="32" r="5"/><circle cx="216" cy="32" r="5"/><circle cx="194" cy="48" r="5"/><circle cx="216" cy="48" r="5"/></g>
+  <path stroke="#1b7f7a" stroke-width="5" stroke-linecap="round" d="M184 30H226M194 43V75M216 43V75"/>
+  <g fill="#e8fffc"><rect class="fader" x="200" y="23" width="10" height="14" rx="2"/>
+    <rect x="187" y="60" width="14" height="8" rx="2"/><rect x="209" y="50" width="14" height="8" rx="2"/></g>
+  <g fill="#1b9a92"><circle cx="194" cy="88" r="5"/><circle cx="216" cy="88" r="5"/><circle cx="194" cy="103" r="5"/><circle cx="216" cy="103" r="5"/></g>
 </svg>`;
 
 export const signIcon = `<svg viewBox="0 0 48 44"><path fill="#04181a" d="M12 2H36Q46 2 46 12V22Q46 32 36 32H24L13 42V32H12Q2 32 2 22V12Q2 2 12 2Z"/>
