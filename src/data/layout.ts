@@ -31,7 +31,7 @@ export const djLayouts: Record<Orientation, DjLayout> = {
   port: {
     width: 1080,
     height: 1920,
-    title: { top: 172, fontSize: 128 },
+    title: { top: 150, fontSize: 158 },
     game: { x: 40, y: 430, w: 1000, h: 563 },
     bubble: { x: 450, y: 1043, w: 590, h: 210, tail: 'left' },
     ghost: { x: 50, y: 1028, w: 340, h: 374 },
@@ -42,7 +42,7 @@ export const djLayouts: Record<Orientation, DjLayout> = {
   land: {
     width: 1920,
     height: 1080,
-    title: { top: 36, fontSize: 100 },
+    title: { top: 26, fontSize: 116 },
     game: { x: 40, y: 206, w: 1440, h: 810 },
     bubble: { x: 1520, y: 262, w: 360, h: 230, tail: 'bottom' },
     ghost: { x: 1545, y: 624, w: 310, h: 341 },

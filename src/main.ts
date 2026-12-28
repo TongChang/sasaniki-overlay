@@ -30,6 +30,7 @@ const scene = scenes[isDj ? 'dj' : params.scene];
 const body = document.body;
 
 body.dataset.scene = scene.name;
+document.title = isDj ? 'ささにきのDJ配信 Overlay' : 'ささにきのゲーム配信 Overlay';
 body.classList.toggle('is-preview', params.preview === '1');
 body.classList.toggle('no-bg', params.bg === '0');
 
