@@ -4,7 +4,14 @@ import { readParams } from '../src/params';
 
 describe('readParams', () => {
   it('何もなければデフォルト', () => {
-    expect(readParams('')).toEqual({ scene: 'main', minutes: 5, bg: '1', preview: '0' });
+    expect(readParams('')).toEqual({
+      scene: 'main',
+      minutes: 5,
+
+      bpm: 124,
+      bg: '1',
+      preview: '0',
+    });
   });
 
   it('正しい値はそのまま読む', () => {

@@ -1,0 +1,348 @@
+/* DJ画面：夜の丘のちいさなダンスフロア。位置は data/layout.ts の djLayouts */
+.town,
+.light-spots,
+.festoon,
+.ball {
+  display: none;
+}
+
+[data-scene='dj'] :is(.scene-dj, .light-spots, .festoon, .ball) {
+  display: block;
+}
+
+[data-scene='dj'][data-orientation='port'] .town {
+  display: block;
+}
+
+/* 右上のミラーボールをよけて、タイトルは左寄せ */
+[data-scene='dj'] .title {
+  padding-inline: 14px;
+  text-align: left;
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+  color: var(--cream);
+  text-shadow:
+    0 5px 0 #b0713a,
+    0 0 22px rgba(255, 190, 110, 0.9),
+    0 0 60px rgba(255, 170, 90, 0.65);
+}
+
+/* 卓を置く丘。手前の丘はそのまま使う */
+[data-scene='dj'] .hill-back {
+  left: -10%;
+  right: -10%;
+  height: 610px;
+  background: linear-gradient(#54403f, #33262a 70%);
+}
+
+[data-scene='dj'][data-orientation='land'] .hill-back {
+  height: 330px;
+}
+
+[data-scene='dj'][data-orientation='land'] .hill {
+  bottom: -330px;
+}
+
+[data-scene='dj'][data-orientation='land'] .hill-back {
+  bottom: -90px;
+}
+
+/* 電球 */
+.festoon {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 118px;
+  height: 90px;
+}
+
+[data-orientation='land'] .festoon {
+  top: -8px;
+  height: 56px;
+}
+
+.festoon svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.festoon path {
+  fill: none;
+  stroke: #0f0e1a;
+  stroke-width: 5;
+}
+
+.festoon i {
+  position: absolute;
+  width: 24px;
+  height: 30px;
+  margin-left: -12px;
+  border-radius: 45% 45% 50% 50%;
+  background: radial-gradient(circle at 50% 60%, #fffaf0 20%, var(--lamp));
+  box-shadow:
+    0 0 18px var(--lamp),
+    0 0 46px rgba(255, 190, 110, 0.6);
+}
+
+.festoon i::before {
+  content: '';
+  position: absolute;
+  left: 6px;
+  top: -8px;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  background: #0f0e1a;
+}
+
+/* ミラーボール */
+.ball {
+  position: absolute;
+  left: var(--ball-x);
+  top: var(--ball-y);
+  width: var(--ball-w);
+  height: var(--ball-h);
+  border-radius: 50%;
+  box-shadow:
+    0 0 50px rgba(255, 226, 180, 0.45),
+    0 0 130px rgba(255, 207, 138, 0.3);
+}
+
+.ball svg {
+  position: relative;
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+.ball::before {
+  content: '';
+  position: absolute;
+  left: calc(50% - 2px);
+  bottom: 98%;
+  width: 4px;
+  height: 60px;
+  background: #0f0e1a;
+}
+
+[data-orientation='land'] .ball::before {
+  height: 80px;
+}
+
+.light-spots {
+  position: absolute;
+  inset: 0;
+}
+
+.light-spots i {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(5px);
+  mix-blend-mode: screen;
+}
+
+/* 家並み。窓の明かりがレベルメーターになる */
+.town {
+  position: absolute;
+  inset: 0;
+}
+
+.town-house {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding-top: 14px;
+  background: #241b20;
+}
+
+.town-house::before {
+  content: '';
+  position: absolute;
+  left: -10px;
+  right: -10px;
+  bottom: 100%;
+  height: 46px;
+  margin-bottom: -1px;
+  background: #1c1519;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+.town-house i {
+  flex: none;
+  width: 52%;
+  height: 22px;
+  border-radius: 5px;
+  background: var(--lamp);
+  box-shadow: 0 0 16px rgba(255, 190, 110, 0.55);
+}
+
+.town-house i:first-child {
+  background: #ff9d7d;
+}
+
+/* DJ卓 */
+.booth {
+  position: absolute;
+  left: var(--booth-x);
+  top: var(--booth-y);
+  width: var(--booth-w);
+  height: var(--booth-h);
+  filter: drop-shadow(0 14px 14px rgba(0, 0, 0, 0.35));
+}
+
+.booth svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+#dj-ghost .ghost-shadow {
+  display: none;
+}
+
+/* 音符 */
+.notes {
+  position: absolute;
+  left: calc(var(--booth-x) + var(--booth-w) / 2);
+  top: calc(var(--ghost-y) + 175px);
+}
+
+.notes span {
+  position: absolute;
+  margin-left: -24px;
+  color: #a5efbf;
+  font-size: 54px;
+  font-weight: 900;
+  line-height: 1;
+  text-shadow: 0 0 16px rgba(79, 192, 122, 0.8);
+}
+
+/* メッセージ欄 */
+.scene-dj .bubble p {
+  position: relative;
+  display: grid;
+  place-content: safe center;
+  height: 100%;
+  margin: 0;
+  padding: 14px 28px;
+  color: var(--ink);
+  font-weight: 700;
+  line-height: 1.35;
+  text-align: center;
+  text-wrap: balance;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+/* メッセージ欄からぶら下がった看板 */
+.sign {
+  position: absolute;
+  left: var(--sign-x);
+  top: var(--sign-y);
+  width: var(--sign-w);
+  height: var(--sign-h);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35em;
+  border-radius: 20px;
+  background: var(--lamp);
+  color: var(--ink);
+  font-size: var(--sign-size);
+  font-weight: 900;
+  line-height: 1.18;
+  white-space: pre;
+  transform-origin: 50% -44px;
+  box-shadow:
+    0 6px 0 #c98f4e,
+    0 0 44px rgba(255, 190, 110, 0.45);
+}
+
+.sign::before,
+.sign::after {
+  content: '';
+  position: absolute;
+  bottom: calc(100% - 4px);
+  width: 6px;
+  height: 52px;
+  background: #c98f4e;
+}
+
+.sign::before {
+  left: 14%;
+}
+
+.sign::after {
+  right: 14%;
+}
+
+.sign svg {
+  flex: none;
+  width: 1.5em;
+}
+
+/* 光の粒が rekordbox の画面にかぶらないように、枠の形にくり抜く */
+[data-scene='dj'] .motes {
+  -webkit-mask: var(--cutout) 0 0 / var(--stage-w) var(--stage-h) no-repeat;
+  mask: var(--cutout) 0 0 / var(--stage-w) var(--stage-h) no-repeat;
+}
+
+/* 見た目確認用の目印 */
+.dj-frame::after {
+  content: 'ここにレコボの画面';
+  display: none;
+  height: 100%;
+  place-content: center;
+  color: var(--cream);
+  font-size: 48px;
+  font-weight: 700;
+}
+
+.is-preview .dj-frame::after {
+  display: grid;
+}
+
+/* ヤモリ */
+#dj-ghost .ghost-figure {
+  transform-origin: 50% 70%;
+}
+
+.gecko-hands {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+}
+
+/* 自己紹介の1行目 */
+.title-lead {
+  display: block;
+  margin-bottom: -0.02em;
+  font-size: 0.47em;
+}
+
+[data-orientation='land'] .title-lead {
+  display: inline;
+  margin-right: 0.5em;
+  font-size: 0.6em;
+}
+
+/* たまに枠の上を横切る、ちびヤモリ */
+.crawler {
+  position: absolute;
+  left: 0;
+  top: calc(var(--game-y) - 58px);
+  width: 150px;
+  visibility: hidden;
+}
+
+.crawler svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 4px 4px rgba(0, 0, 0, 0.45));
+}

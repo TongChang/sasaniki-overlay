@@ -2,8 +2,7 @@
  * 画面全体の大きさと配置。
  * data/layout.ts の数値を CSS 変数にして、ソースの大きさに合わせて拡大縮小する。
  */
-import { layouts } from '../data/layout';
-import type { Box, Layout, Orientation } from '../schema';
+import type { Box, DjLayout, Layout, Orientation } from '../schema';
 
 export function detectOrientation(forced: Orientation | undefined): Orientation {
   return forced ?? (innerWidth > innerHeight ? 'land' : 'port');
@@ -22,8 +21,7 @@ function cutoutMask({ width, height }: Layout, { x, y, w, h }: Box, r = 28): str
   return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
 }
 
-export function applyLayout(orientation: Orientation) {
-  const layout = layouts[orientation];
+export function applyLayout(layout: Layout | DjLayout, orientation: Orientation) {
   const root = document.body;
   root.dataset.orientation = orientation;
 
@@ -33,8 +31,14 @@ export function applyLayout(orientation: Orientation) {
     'title-top': layout.title.top,
     'title-size': layout.title.fontSize,
   };
-  for (const name of ['game', 'bubble', 'ghost'] as const) {
-    const box = layout[name];
+  const boxes: Record<string, Box> = {
+    game: layout.game,
+    bubble: layout.bubble,
+    ghost: layout.ghost,
+    ...('sign' in layout && { sign: layout.sign, booth: layout.booth, ball: layout.ball }),
+  };
+  if ('sign' in layout) vars['sign-size'] = layout.sign.fontSize;
+  for (const [name, box] of Object.entries(boxes)) {
     vars[`${name}-x`] = box.x;
     vars[`${name}-y`] = box.y;
     vars[`${name}-w`] = box.w;

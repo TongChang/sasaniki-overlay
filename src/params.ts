@@ -6,13 +6,17 @@ import * as z from 'zod/mini';
 
 const Params = z.object({
   /** どのシーンを出すか */
-  scene: z.catch(z.enum(['main', 'starting', 'brb', 'ending']), 'main'),
+  scene: z.catch(z.enum(['main', 'starting', 'brb', 'ending', 'dj']), 'main'),
   /** 縦横を固定する。なければソースの縦横比で自動 */
   layout: z.catch(z.optional(z.enum(['port', 'land'])), undefined),
   /** 開始前のカウントダウン（分） */
   minutes: z.catch(z.coerce.number().check(z.minimum(0), z.maximum(120)), 5),
   /** タイトルを差し替える */
   title: z.catch(z.optional(z.string().check(z.maxLength(40))), undefined),
+  /** DJ画面のメッセージ欄に出す文字。なければ空欄（LIVE Studio 側で入れる） */
+  msg: z.catch(z.optional(z.string().check(z.maxLength(60))), undefined),
+  /** DJ画面のノリの速さ */
+  bpm: z.catch(z.coerce.number().check(z.minimum(60), z.maximum(200)), 124),
   /** 0 でメイン画面の夜空背景を消す */
   bg: z.catch(z.enum(['0', '1']), '1'),
   /** 1 でチェック柄背景（見た目確認用） */

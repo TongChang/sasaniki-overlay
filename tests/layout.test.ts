@@ -1,7 +1,7 @@
 // 配置が画面からはみ出していないか、パーツ同士が重なっていないか
 import { describe, expect, it } from 'vitest';
-import { layouts } from '../src/data/layout';
-import { LayoutSchema, type Box } from '../src/schema';
+import { djLayouts, layouts } from '../src/data/layout';
+import { DjLayoutSchema, LayoutSchema, type Box } from '../src/schema';
 
 const inside = (b: Box, w: number, h: number) =>
   b.x >= 0 && b.y >= 0 && b.x + b.w <= w && b.y + b.h <= h;
@@ -29,6 +29,31 @@ describe('layouts', () => {
 
       it('ゲーム枠は 16:9', () => {
         expect(layout.game.w / layout.game.h).toBeCloseTo(16 / 9, 1);
+      });
+    });
+  }
+});
+
+describe('djLayouts', () => {
+  for (const [name, layout] of Object.entries(djLayouts)) {
+    describe(name, () => {
+      const { game, bubble, sign, ghost, booth, ball } = layout;
+
+      it('スキーマどおり', () => {
+        expect(() => DjLayoutSchema.parse(layout)).not.toThrow();
+      });
+
+      it('全パーツが画面の中に収まっている', () => {
+        for (const box of [game, bubble, sign, ghost, booth, ball]) {
+          expect(inside(box, layout.width, layout.height)).toBe(true);
+        }
+      });
+
+      it('枠・メッセージ・看板にほかのパーツがかぶっていない（おばけと卓は重ねる）', () => {
+        const parts = [game, bubble, sign, ghost, booth, ball];
+        for (const a of [game, bubble, sign]) {
+          for (const b of parts) if (a !== b) expect(overlaps(a, b)).toBe(false);
+        }
       });
     });
   }

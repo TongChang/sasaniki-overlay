@@ -51,7 +51,7 @@ const RangeSchema = z
   .tuple([z.number().nonnegative(), z.number().nonnegative()])
   .refine(([min, max]) => min <= max, { message: '[最小, 最大] の順で書く' });
 
-export const SceneNameSchema = z.enum(['main', 'starting', 'brb', 'ending']);
+export const SceneNameSchema = z.enum(['main', 'starting', 'brb', 'ending', 'dj']);
 export type SceneName = z.infer<typeof SceneNameSchema>;
 
 export const SceneSchema = z.object({
@@ -101,6 +101,17 @@ export const LayoutSchema = z.object({
   ghost: BoxSchema,
 });
 export type Layout = z.infer<typeof LayoutSchema>;
+
+/** DJ配信の配置。game は rekordbox の画面を合わせる枠、bubble はメッセージ欄として使う */
+export const DjLayoutSchema = LayoutSchema.extend({
+  /** 「コメントで雑談してね」の看板 */
+  sign: BoxSchema.extend({ fontSize: z.number().positive() }),
+  /** おばけの前に置くDJ卓 */
+  booth: BoxSchema,
+  /** ミラーボール */
+  ball: BoxSchema,
+});
+export type DjLayout = z.infer<typeof DjLayoutSchema>;
 
 export const OrientationSchema = z.enum(['port', 'land']);
 export type Orientation = z.infer<typeof OrientationSchema>;
