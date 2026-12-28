@@ -5,7 +5,8 @@
 }
 
 /* メイン画面ではゲーム枠の形にくり抜く（形は view/stage.ts が作る） */
-[data-scene='main'] .backdrop {
+[data-scene='main'] .backdrop,
+[data-scene='dj'] .backdrop {
   -webkit-mask: var(--cutout) 0 0 / var(--stage-w) var(--stage-h) no-repeat;
   mask: var(--cutout) 0 0 / var(--stage-w) var(--stage-h) no-repeat;
 }

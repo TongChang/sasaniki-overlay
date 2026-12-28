@@ -1,0 +1,183 @@
+/* DJ画面：黒地に青緑のネオンライン。位置は data/layout.ts の djLayouts、線は view/dj-circuit.ts */
+body[data-scene='dj'] {
+  --dj-bg: #04090b;
+  --dj-line: #1fffe0;
+
+  font-family: 'Zen Kaku Gothic New', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', sans-serif;
+  font-weight: 900;
+}
+
+.circuit {
+  display: none;
+}
+
+[data-scene='dj'] :is(.scene-dj, .circuit) {
+  display: block;
+}
+
+/* ゲーム配信の夜空は使わない */
+[data-scene='dj'] :is(.sky, .stars, .moon, .hill, .house, .motes) {
+  display: none;
+}
+
+[data-scene='dj'] .backdrop {
+  background: var(--dj-bg);
+}
+
+.circuit,
+.circuit svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* 自己紹介 */
+[data-scene='dj'] .title {
+  left: 26px;
+  padding: 14px;
+  text-align: left;
+  color: #fff;
+  letter-spacing: 0;
+  line-height: 1.12;
+  text-shadow: none;
+}
+
+.title-lead {
+  display: block;
+  color: var(--dj-line);
+  font-size: 0.516em;
+  letter-spacing: 0.02em;
+}
+
+[data-orientation='land'] .title-lead {
+  display: inline;
+  margin-right: 0.4em;
+  font-size: 0.62em;
+}
+
+/* DJ卓 */
+.booth {
+  position: absolute;
+  left: var(--booth-x);
+  top: var(--booth-y);
+  width: var(--booth-w);
+  height: var(--booth-h);
+}
+
+.booth svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.booth svg:first-child > path {
+  stroke: var(--dj-line);
+  stroke-width: 3;
+}
+
+/* ヤモリ */
+#dj-ghost .ghost-figure {
+  transform-origin: 50% 70%;
+}
+
+.gecko-hands {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+}
+
+/* 音符 */
+.notes {
+  position: absolute;
+  left: calc(var(--booth-x) + var(--booth-w) / 2);
+  top: calc(var(--ghost-y) + 175px);
+}
+
+.notes span {
+  position: absolute;
+  margin-left: -24px;
+  color: var(--dj-line);
+  font-size: 54px;
+  line-height: 1;
+}
+
+/* メッセージ欄（形は dj-circuit.ts が描くので、ここは文字だけ） */
+.scene-dj .bubble {
+  background: none;
+  box-shadow: none;
+}
+
+.scene-dj .bubble::before {
+  display: none;
+}
+
+.scene-dj .bubble p {
+  position: relative;
+  display: grid;
+  place-content: safe center;
+  height: 100%;
+  margin: 0;
+  padding: 14px 28px;
+  color: #fff;
+  line-height: 1.3;
+  text-align: center;
+  text-wrap: balance;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+/* 看板 */
+.sign {
+  position: absolute;
+  left: var(--sign-x);
+  top: var(--sign-y);
+  width: var(--sign-w);
+  height: var(--sign-h);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3em;
+  color: var(--dj-bg);
+  font-size: var(--sign-size);
+  line-height: 1.18;
+  white-space: pre;
+}
+
+.sign svg {
+  flex: none;
+  width: 1.3em;
+}
+
+/* たまに枠の上を走る、ちびヤモリ */
+.crawler {
+  position: absolute;
+  left: 0;
+  top: calc(var(--game-y) - 58px);
+  width: 150px;
+  visibility: hidden;
+}
+
+.crawler svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+/* 見た目確認用の目印 */
+.dj-frame {
+  box-shadow: none;
+}
+
+.dj-frame::after {
+  content: 'ここにレコボの画面';
+  display: none;
+  height: 100%;
+  place-content: center;
+  color: #fff;
+  font-size: 48px;
+}
+
+.is-preview .dj-frame::after {
+  display: grid;
+}

@@ -3,6 +3,7 @@ export { default as blinkTwice } from './blink-twice';
 export { default as driftLeft } from './drift-left';
 export { default as driftRight } from './drift-right';
 export { default as doze } from './doze';
+export { default as groove } from './groove';
 export { default as fade } from './fade';
 export { default as happy } from './happy';
 export { default as hop } from './hop';

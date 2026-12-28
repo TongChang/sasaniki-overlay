@@ -5,7 +5,7 @@
     <title>ささにきのゲーム配信 Overlay</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link
-      href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@900&family=Zen+Maru+Gothic:wght@500;700;900&display=swap"
       rel="stylesheet"
     />
   </head>
@@ -18,6 +18,7 @@
       <div class="hill hill-back"></div>
       <div class="hill"></div>
       <div class="house"></div>
+      <div class="circuit" id="circuit"></div>
     </div>
     <div class="motes" id="motes"></div>
 
@@ -28,6 +29,17 @@
       <div class="game-frame"><span class="game-label" id="game-label"></span></div>
       <div id="main-ghost"></div>
       <div class="bubble"></div>
+    </section>
+
+    <!-- DJ画面 -->
+    <section class="scene scene-dj">
+      <div class="game-frame dj-frame"></div>
+      <div id="dj-ghost"></div>
+      <div class="booth" id="booth"></div>
+      <div class="notes" id="notes"></div>
+      <div class="crawler" id="crawler"></div>
+      <div class="sign" id="sign"></div>
+      <div class="bubble"><p id="dj-message"></p></div>
     </section>
 
     <!-- 待機画面（開始前・休憩中・おわり） -->

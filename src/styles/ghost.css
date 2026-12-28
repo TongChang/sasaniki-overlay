@@ -1,5 +1,6 @@
 /* おばけ。動きは engine/ghost.ts、描画は view/ghost-view.ts */
-#main-ghost {
+#main-ghost,
+#dj-ghost {
   position: absolute;
   left: var(--ghost-x);
   top: var(--ghost-y);
