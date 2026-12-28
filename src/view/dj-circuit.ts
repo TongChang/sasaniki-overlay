@@ -2,6 +2,8 @@
  * DJ画面の背景：青緑のネオンライン、ターンテーブル、床のグリッド。
  * 枠・メッセージ欄・看板の形も、data/layout.ts の数値からここで描く。
  */
+import { beatSpin, kick, scratch } from '../engine/dj-beat';
+import { between, pickWeighted } from '../engine/random';
 import type { Box, DjLayout, Orientation } from '../schema';
 
 const LINE = '#1fffe0';
@@ -28,10 +30,55 @@ const neon = (d: string, width = 4) =>
   `<path d="${d}" stroke="${LINE}" stroke-opacity=".2" stroke-width="${width + 12}"/>` +
   `<path d="${d}" stroke="${LINE}" stroke-width="${width}"/>`;
 
-/** 線の上を走る光。pathLength をそろえて、dashoffset だけで動かす */
-const pulse = (d: string, period: number, offset: number, size = 90) =>
-  `<path class="pulse" d="${d}" pathLength="1000" stroke="${PULSE}" stroke-width="7"
-    stroke-dasharray="${size} 2000" data-period="${period}" data-offset="${offset}" data-size="${size}"/>`;
+/** 線の上を走る光。動きは Runner が決める。pace は長い線ほど大きくして、速くなりすぎないようにする */
+const pulse = (d: string, pace: number, width = 7) =>
+  `<path class="pulse" d="${d}" pathLength="1000" stroke="${PULSE}" stroke-width="${width}" data-pace="${pace}"/>`;
+
+type Run = { beats: number; size: number; ease: number; rest: [number, number] };
+
+/** 光の走り方。[種類, 出やすさ]。beats は走り抜ける拍数、size は光の長さ（線全体が 1000） */
+const RUNS: [Run, number][] = [
+  // 一瞬で駆け抜ける
+  [{ beats: 0.5, size: 260, ease: 1.7, rest: [0, 1.5] }, 4],
+  [{ beats: 1, size: 160, ease: 1.4, rest: [0, 1] }, 3],
+  // ふつう
+  [{ beats: 2.5, size: 90, ease: 1, rest: [0, 1] }, 2],
+  // じわじわ進む
+  [{ beats: 7, size: 36, ease: 1, rest: [0, 0.5] }, 2],
+];
+
+/** 1本の線の上を、毎回ちがう速さ・長さ・向きで光を走らせる */
+class Runner {
+  private startAt = 0;
+  private run: Run = RUNS[0]![0];
+  private reverse = false;
+  private readonly pace: number;
+
+  constructor(private readonly el: SVGElement) {
+    this.pace = Number(el.dataset.pace);
+    this.next(0);
+  }
+
+  private next(beats: number) {
+    this.run = pickWeighted(RUNS);
+    this.reverse = Math.random() < 0.35;
+    // 拍の頭か裏で走り出す
+    this.startAt = Math.ceil((beats + between(this.run.rest)) * 2) / 2;
+    this.el.style.strokeDasharray = `${this.run.size} 3000`;
+  }
+
+  render(beats: number) {
+    const p = (beats - this.startAt) / (this.run.beats * this.pace);
+    if (p >= 1) this.next(beats);
+    const visible = p > 0 && p < 1;
+    this.el.style.visibility = visible ? 'visible' : 'hidden';
+    if (!visible) return;
+    const { size, ease } = this.run;
+    const head = p ** ease;
+    const from = (this.reverse ? 1 - head : head) * (1000 + size) - size;
+    this.el.style.strokeDashoffset = String(-from);
+  }
+}
 
 type Traces = { main: string[]; sub: string[]; nodes: [number, number][] };
 
@@ -65,10 +112,12 @@ const TRACES: Record<Orientation, Traces> = {
 };
 
 const GRID_ROWS = 9;
+/** 円盤のまわりのメーターの本数 */
+const BARS = 28;
 
 export class Circuit {
-  private pulses: SVGElement[] = [];
-  private disc: SVGElement | null = null;
+  private runners: Runner[] = [];
+  private disc: Record<'disc' | 'ticks' | 'core' | 'bars', SVGElement> | null = null;
   private rows: SVGElement[] = [];
   private floor = { top: 0, height: 0 };
 
@@ -117,36 +166,38 @@ export class Circuit {
       ${neon(`M0 ${horizon}H${W}`, 6)}
       <path stroke="${SUB}" stroke-width="4" d="${sub.join('')}"/>
       ${main.map((d) => neon(d)).join('')}${links.map((d) => neon(d)).join('')}
-      ${main.map((d, i) => pulse(d, 4, i * 2)).join('')}
+      ${main.map((d) => pulse(d, 1) + pulse(d, 1)).join('')}
+      ${[...sub, ...links].map((d) => pulse(d, 0.8, 4)).join('')}
       ${nodes.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="9" fill="#04090b" stroke="${LINE}" stroke-width="4"/>`).join('')}
       <g transform="translate(${cx} ${cy}) scale(${s})"><circle r="100" fill="#071214"/>
         <circle r="96" stroke="${LINE}" stroke-opacity=".2" stroke-width="18"/><circle r="96" stroke="${LINE}" stroke-width="6"/>
-        <circle r="60" stroke="${SUB}" stroke-width="4"/><circle r="12" fill="${LINE}"/>
-        <g class="disc"><circle r="80" stroke="${LINE}" stroke-width="7" stroke-dasharray="4 8.56"/>
-          <circle r="46" stroke="${LINE}" stroke-width="12" stroke-dasharray="100 44.5"/></g></g>
+        <path class="bars" stroke="${LINE}" stroke-width="6"/>
+        <circle class="ticks" r="87" stroke="${SUB}" stroke-width="6" stroke-dasharray="4 9.665"/>
+        <circle class="core" r="12" fill="${LINE}"/>
+        <g class="disc"><circle r="40" stroke="${LINE}" stroke-width="12" stroke-dasharray="86 39.66"/></g></g>
       <path fill="#071214" d="${frame}"/>${neon(frame, 6)}
-      ${pulse(frame, 16, 0, 70)}${pulse(frame, 16, 8, 70)}
+      ${pulse(frame, 2.2).repeat(3)}
       <path fill="#071214" d="${message}"/>${neon(message, 5)}
       <path fill="${LINE}" d="${chamfer(sign, sign.h * 0.21, 0)}"/>
     </svg>`;
 
-    this.pulses = [...this.svg.querySelectorAll<SVGElement>('.pulse')];
+    this.runners = [...this.svg.querySelectorAll<SVGElement>('.pulse')].map((el) => new Runner(el));
     this.rows = [...this.svg.querySelectorAll<SVGElement>('.row')];
-    this.disc = this.svg.querySelector<SVGElement>('.disc');
+    const part = (name: string) => this.svg.querySelector<SVGElement>(`.${name}`)!;
+    this.disc = {
+      disc: part('disc'),
+      ticks: part('ticks'),
+      core: part('core'),
+      bars: part('bars'),
+    };
     this.width = W;
   }
 
   private width = 0;
 
-  render(now: number, beats: number) {
-    for (const el of this.pulses) {
-      const { period, offset, size } = el.dataset;
-      const p = ((beats + Number(offset)) % Number(period)) / Number(period);
-      el.style.strokeDashoffset = String(Number(size) - p * (1000 + Number(size)));
-    }
-
-    // 33回転のレコードと同じ速さ（1.8秒で1周）
-    this.disc?.setAttribute('transform', `rotate(${((now / 1800) * 360) % 360})`);
+  render(beats: number) {
+    for (const runner of this.runners) runner.render(beats);
+    if (this.disc) this.renderDisc(beats, this.disc);
 
     // 床の横線が、奥から手前に流れてくる
     const flow = (beats / 2) % 1;
@@ -154,5 +205,25 @@ export class Circuit {
       const y = this.floor.top + this.floor.height * ((i + flow) / GRID_ROWS) ** 1.9;
       el.setAttribute('d', `M0 ${y.toFixed(1)}H${this.width}`);
     });
+  }
+
+  /** 円盤：拍ごとにグッと回り、スクラッチで前後し、まわりのメーターが跳ねる */
+  private renderDisc(beats: number, { disc, ticks, core, bars }: NonNullable<Circuit['disc']>) {
+    const rub = scratch(beats, 0) + scratch(beats, 1);
+    const angle = beatSpin(beats) + 80 * rub;
+    disc.setAttribute('transform', `rotate(${angle.toFixed(1)})`);
+    ticks.setAttribute('transform', `rotate(${(-angle * 0.4).toFixed(1)})`);
+    const hit = kick(beats);
+    core.setAttribute('r', (11 + 11 * hit).toFixed(1));
+
+    let d = '';
+    for (let i = 0; i < BARS; i++) {
+      const a = (i / BARS) * Math.PI * 2 - Math.PI / 2;
+      const wave = Math.abs(Math.sin(i * 1.7 + beats * 1.3) * Math.sin(i * 0.9 - beats * 2.1));
+      const r = 57 + 20 * Math.min(1, 0.65 * wave + 0.5 * hit * (i % 3 === 0 ? 1 : 0.5));
+      const [x, y] = [Math.cos(a), Math.sin(a)];
+      d += `M${(x * 53).toFixed(1)} ${(y * 53).toFixed(1)}L${(x * r).toFixed(1)} ${(y * r).toFixed(1)}`;
+    }
+    bars.setAttribute('d', d);
   }
 }
