@@ -5,8 +5,8 @@
 import * as z from 'zod/mini';
 
 const Params = z.object({
-  /** どのシーンを出すか */
-  scene: z.catch(z.enum(['main', 'starting', 'brb', 'ending', 'dj']), 'main'),
+  /** ゲーム配信のどのシーンを出すか */
+  scene: z.catch(z.enum(['main', 'starting', 'brb', 'ending']), 'main'),
   /** 縦横を固定する。なければソースの縦横比で自動 */
   layout: z.catch(z.optional(z.enum(['port', 'land'])), undefined),
   /** 開始前のカウントダウン（分） */
@@ -27,4 +27,9 @@ export type Params = z.infer<typeof Params>;
 
 export function readParams(search: string): Params {
   return Params.parse(Object.fromEntries(new URLSearchParams(search)));
+}
+
+/** URL のパスで配信の種類を分ける。/dj/ は DJ配信、/game/ はゲーム配信 */
+export function readPage(pathname: string): 'game' | 'dj' {
+  return /\/dj(\/|$)/.test(pathname) ? 'dj' : 'game';
 }

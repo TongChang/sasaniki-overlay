@@ -1,32 +1,35 @@
-# ささにきのゲーム配信オーバーレイ
+# ささにきの配信オーバーレイ
 
 TikTok LIVE Studio / OBS のリンク（ブラウザ）ソースで読み込む配信画面。
-ビルドすると、CSS・JS・画像を全部埋め込んだ `dist/index.html` 1ファイルになる。
+ビルドすると、CSS・JS・画像を全部埋め込んだ 1ファイルが `dist/game/` と `dist/dj/` にできる。
 
-公開先: https://tongchang.github.io/sasaniki-overlay/
+公開先:
+
+- ゲーム配信 https://tongchang.github.io/sasaniki-overlay/game/
+- DJ配信 https://tongchang.github.io/sasaniki-overlay/dj/
 
 ## 使い方
 
-| シーン | URL                |
-| ------ | ------------------ |
-| メイン | `/`                |
-| 開始前 | `/?scene=starting` |
-| 休憩中 | `/?scene=brb`      |
-| おわり | `/?scene=ending`   |
-| DJ     | `/?scene=dj`       |
+| 配信   | シーン | URL                     |
+| ------ | ------ | ----------------------- |
+| ゲーム | メイン | `/game/`                |
+| ゲーム | 開始前 | `/game/?scene=starting` |
+| ゲーム | 休憩中 | `/game/?scene=brb`      |
+| ゲーム | おわり | `/game/?scene=ending`   |
+| DJ     | メイン | `/dj/`                  |
 
 ソースの大きさで縦横が自動で切り替わる（縦 1080x1920 / 横 1920x1080）。
 
-| パラメータ | 値                                    | 説明                             |
-| ---------- | ------------------------------------- | -------------------------------- |
-| `scene`    | `main` `starting` `brb` `ending` `dj` | 出すシーン                       |
-| `layout`   | `port` `land`                         | 縦横を固定する                   |
-| `minutes`  | 数値（0〜120）                        | 開始前のカウントダウン（分）     |
-| `title`    | 文字列                                | タイトルを差し替える             |
-| `msg`      | 文字列（60字まで）                    | DJ画面のメッセージ欄に出す文字   |
-| `bpm`      | 数値（60〜200）                       | DJ画面のノリの速さ（初期値 124） |
-| `bg`       | `0`                                   | メイン画面の夜空背景を消す       |
-| `preview`  | `1`                                   | チェック柄背景（見た目確認用）   |
+| パラメータ | 値                               | 説明                             |
+| ---------- | -------------------------------- | -------------------------------- |
+| `scene`    | `main` `starting` `brb` `ending` | ゲーム配信のシーン               |
+| `layout`   | `port` `land`                    | 縦横を固定する                   |
+| `minutes`  | 数値（0〜120）                   | 開始前のカウントダウン（分）     |
+| `title`    | 文字列                           | タイトルを差し替える             |
+| `msg`      | 文字列（60字まで）               | DJ画面のメッセージ欄に出す文字   |
+| `bpm`      | 数値（60〜200）                  | DJ画面のノリの速さ（初期値 124） |
+| `bg`       | `0`                              | メイン画面の夜空背景を消す       |
+| `preview`  | `1`                              | チェック柄背景（見た目確認用）   |
 
 ゲームキャプチャ・ふきだしの文字を合わせる位置は `src/data/layout.ts` に書いてある。
 
@@ -36,7 +39,7 @@ TikTok LIVE Studio / OBS のリンク（ブラウザ）ソースで読み込む�
 npm install
 npm run dev        # 開発サーバー（保存するとすぐ反映）
 npm test           # データのルールチェック
-npm run build      # dist/index.html を作る
+npm run build      # dist/game/ と dist/dj/ を作る
 npm run format     # 整形
 ```
 

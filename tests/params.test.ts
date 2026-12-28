@@ -1,6 +1,6 @@
 // URL パラメータが変な値でも壊れないか
 import { describe, expect, it } from 'vitest';
-import { readParams } from '../src/params';
+import { readPage, readParams } from '../src/params';
 
 describe('readParams', () => {
   it('何もなければデフォルト', () => {
@@ -26,5 +26,18 @@ describe('readParams', () => {
     expect(p.scene).toBe('main');
     expect(p.layout).toBeUndefined();
     expect(p.minutes).toBe(5);
+  });
+});
+
+describe('readPage', () => {
+  it('/dj/ だけ DJ配信になる', () => {
+    expect(readPage('/sasaniki-overlay/dj/')).toBe('dj');
+    expect(readPage('/dj')).toBe('dj');
+    expect(readPage('/dj/index.html')).toBe('dj');
+  });
+
+  it('/game/ はゲーム配信になる', () => {
+    expect(readPage('/sasaniki-overlay/game/')).toBe('game');
+    expect(readPage('/game/index.html')).toBe('game');
   });
 });

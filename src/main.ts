@@ -12,7 +12,7 @@ import './styles/dj-scene.css';
 import { copy } from './data/copy';
 import { djLayouts, layouts } from './data/layout';
 import { GhostBrain } from './engine/ghost';
-import { readParams } from './params';
+import { readPage, readParams } from './params';
 import { scenes } from './scenes';
 import { startCountdown } from './view/countdown';
 import { GeckoView } from './view/dj-character';
@@ -24,7 +24,8 @@ import { applyLayout, detectOrientation } from './view/stage';
 const $ = <T extends HTMLElement>(selector: string) => document.querySelector<T>(selector)!;
 
 const params = readParams(location.search);
-const scene = scenes[params.scene];
+const isDj = readPage(location.pathname) === 'dj';
+const scene = scenes[isDj ? 'dj' : params.scene];
 const body = document.body;
 
 body.dataset.scene = scene.name;
@@ -32,7 +33,6 @@ body.classList.toggle('is-preview', params.preview === '1');
 body.classList.toggle('no-bg', params.bg === '0');
 
 // 縦横の切り替え
-const isDj = scene.name === 'dj';
 const layout = () => {
   const orientation = detectOrientation(params.layout);
   applyLayout((isDj ? djLayouts : layouts)[orientation], orientation);
